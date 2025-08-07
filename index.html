@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Street Photography Instagram Workflow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Street Photography Instagram Workflow</h1>
+    <nav>
+      <button onclick="showTab('review')">Photo Review</button>
+      <button onclick="showTab('settings')">Settings</button>
+      <button onclick="showTab('history')">Post History</button>
+    </nav>
+
+    <section id="review" class="tab active">
+      <div class="image-panel">
+        <img id="photo-preview" src="" alt="No image selected" />
+        <div class="controls">
+          <button onclick="loadNextImage()">Load Next Image</button>
+          <button onclick="generateCaption()">Generate Caption</button>
+        </div>
+      </div>
+      <div class="caption-panel">
+        <textarea id="caption-editor" placeholder="Generated caption will appear here..."></textarea>
+        <button onclick="approvePost()">Approve & Schedule</button>
+        <button onclick="rejectImage()">Reject Image</button>
+        <button onclick="saveDraft()">Save Draft</button>
+        <p id="status">Ready</p>
+      </div>
+    </section>
+
+    <section id="settings" class="tab">
+      <form onsubmit="saveSettings(event)">
+        <label>Photo Folder Path: <input type="text" id="photo-folder" /></label>
+        <label>OpenAI API Key: <input type="password" id="openai-key" /></label>
+        <label>Instagram Access Token: <input type="password" id="ig-token" /></label>
+        <label>Instagram Page ID: <input type="text" id="ig-page-id" /></label>
+        <label>Default Posting Time (HH:MM): <input type="text" id="posting-time" value="12:00" /></label>
+        <button type="submit">Save Settings</button>
+      </form>
+    </section>
+
+    <section id="history" class="tab">
+      <table id="history-table">
+        <thead>
+          <tr><th>Date</th><th>Image</th><th>Status</th><th>Engagement</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button onclick="refreshHistory()">Refresh History</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
